@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil de Investidor - Cripto Dashboard</title>
+
+  <!-- Fontes e ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles/Home.css" />
+  <style>
+    /* ESTILOS ESPECÍFICOS DA PÁGINA PERFIL */
+    .perfil-container {
+      margin-left: 250px;
+      padding: 2rem;
+      width: calc(100% - 250px);
+      transition: all 0.3s ease;
+    }
+
+    .perfil-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .back-btn:hover {
+      background: #3a6ff8;
+    }
+
+    .perfil-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 2rem;
+    }
+
+    .perfil-main h1 {
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+    }
+
+    .perfil-main p {
+      color: #a5a5a5;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    .perfis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .perfil-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .perfil-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .perfil-card.selecionado {
+      border: 3px solid #3a6ff8;
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(58, 111, 248, 0.4);
+    }
+
+    .perfil-imagem {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .perfil-info {
+      padding: 20px;
+    }
+
+    .perfil-info h3 {
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .perfil-info p {
+      color: #a5a5a5;
+      margin-bottom: 0;
+    }
+
+    .button-container {
+      margin-top: 20px;
+    }
+
+    .escolher-btn {
+      background-color: #3a6ff8;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      box-shadow: 0 4px 15px rgba(58, 111, 248, 0.3);
+    }
+
+    .escolher-btn:hover {
+      background-color: #2a5fe8;
+      transform: translateY(-2px);
+    }
+
+    .escolher-btn:disabled {
+      background-color: #4a5568;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .perfil-container {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .perfis-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .perfil-main h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BOTÃO PARA MOBILE -->
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo" onclick="window.location.href='index.html'">
+      <img src="assets/logo.png" alt="Invest Simples" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li data-path="index.html">
+          <i class="fa fa-chart-bar"></i>
+          <span>Overview</span>
+        </li>
+        <li data-path="aprenda.html">
+          <i class="fa fa-book"></i>
+          <span>Aprenda conosco</span>
+        </li>
+        <li data-path="carteira.html">
+          <i class="fa fa-wallet"></i>
+          <span>Carteira</span>
+        </li>
+        <li data-path="simulador.html">
+          <i class="fa fa-calculator"></i>
+          <span>Simulador</span>
+        </li>
+        <li data-path="perfil.html" class="active">
+          <i class="fa fa-user"></i>
+          <span>Perfil de investidor</span>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- CONTEÚDO DA PÁGINA PERFIL -->
+  <div class="perfil-container">
+    <header class="perfil-header">
+      <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+    </header>
+
+    <main class="perfil-main">
+      <h1>Escolha seu Perfil de Investidor</h1>
+      <p>Selecione o perfil que melhor representa seus objetivos</p>
+
+      <div class="perfis-grid" id="perfisGrid">
+        <!-- Os cards serão inseridos via JavaScript -->
+      </div>
+
+      <div class="button-container">
+        <button class="escolher-btn" id="escolherBtn" disabled>
+          Escolher Perfil
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript da página Perfil -->
+  <script>
+    // Dados dos perfis
+    const perfis = [
+      {
+        id: 'conservador',
+        nome: 'Conservador',
+        imagem: 'assets/conservador.jpg', 
+        descricao: 'Prefere segurança e baixo risco'
+      },
+      {
+        id: 'moderado',
+        nome: 'Moderado', 
+        imagem: 'assets/moderado.jpg', 
+        descricao: 'Equilíbrio entre risco e retorno'
+      },
+      {
+        id: 'arrojado',
+        nome: 'Arrojado',
+        imagem: 'assets/arrojado.jpg',     // ← Alterado para local,
+        descricao: 'Busca maiores retornos com maior risco'
+      }
+    ];
+
+    // Estado da aplicação
+    let perfilSelecionado = null;
+
+    // Elementos DOM
+    const perfisGrid = document.getElementById('perfisGrid');
+    const escolherBtn = document.getElementById('escolherBtn');
+    const backBtn = document.getElementById('backBtn');
+
+    // Função para renderizar os cards de perfil
+    function renderizarPerfis() {
+      perfisGrid.innerHTML = '';
+      
+      perfis.forEach(perfil => {
+        const card = document.createElement('div');
+        card.className = `perfil-card ${perfilSelecionado === perfil.id ? 'selecionado' : ''}`;
+        card.dataset.id = perfil.id;
+        
+        card.innerHTML = `
+          <img src="${perfil.imagem}" alt="${perfil.nome}" class="perfil-imagem">
+          <div class="perfil-info">
+            <h3>${perfil.nome}</h3>
+            <p>${perfil.descricao}</p>
+          </div>
+        `;
+        
+        card.addEventListener('click', () => selecionarPerfil(perfil.id));
+        perfisGrid.appendChild(card);
+      });
+    }
+
+    // Função para selecionar um perfil
+    function selecionarPerfil(id) {
+      perfilSelecionado = id;
+      renderizarPerfis();
+      
+      // Atualizar o texto do botão
+      const perfil = perfis.find(p => p.id === id);
+      escolherBtn.textContent = `Escolher ${perfil.nome}`;
+      escolherBtn.disabled = false;
+    }
+
+    // Função para salvar o perfil escolhido
+    function handleEscolherPerfil() {
+      if (!perfilSelecionado) {
+        alert('Por favor, selecione um perfil primeiro');
+        return;
+      }
+
+      // Recuperar usuário atual do localStorage
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const perfilEscolhido = perfis.find(perfil => perfil.id === perfilSelecionado);
+      
+      if (currentUser) {
+        // Atualizar o perfil do usuário
+        const updatedUser = {
+          ...currentUser,
+          perfilInvestidor: perfilEscolhido
+        };
+        
+        // Salvar usuário atualizado
+        localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+        
+        // Opcional: também salvar separadamente para fácil acesso
+        localStorage.setItem('userPerfil', JSON.stringify(perfilEscolhido));
+        
+        alert(`Perfil ${perfilEscolhido.nome} selecionado com sucesso!`);
+        // Redirecionar para a página inicial
+        window.location.href = 'index.html';
+      } else {
+        alert('Usuário não logado. Faça login primeiro.');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Função para voltar à página anterior
+    function voltar() {
+      window.history.back();
+    }
+
+    // Event Listeners
+    escolherBtn.addEventListener('click', handleEscolherPerfil);
+    backBtn.addEventListener('click', voltar);
+
+    // Inicializar a página
+    document.addEventListener('DOMContentLoaded', renderizarPerfis);
+
+    // ======= SIDEBAR NAVIGATION =======
+    const sidebarItems = document.querySelectorAll(".sidebar-nav li");
+
+    sidebarItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        sidebarItems.forEach((li) => li.classList.remove("active"));
+        item.classList.add("active");
+
+        const path = item.getAttribute("data-path");
+        if (path) {
+          window.location.href = path;
+        }
+      });
+    });
+
+    // Marca automaticamente o item ativo com base na página atual
+    const current = window.location.pathname.split("/").pop();
+    sidebarItems.forEach((item) => {
+      const itemPath = item.getAttribute("data-path");
+      if (current === itemPath) {
+        item.classList.add("active");
+      }
+    });
+
+    // Função para abrir/fechar sidebar no mobile
+    function toggleSidebar() {
+      document.querySelector(".sidebar").classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>
