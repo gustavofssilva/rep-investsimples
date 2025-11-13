@@ -1,0 +1,252 @@
+/* =============================
+   LAYOUT GERAL
+============================= */
+body {
+  margin: 0;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #0d1117, #0b0e13 80%);
+  color: #f2f4f8;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =============================
+   SIDEBAR MODERNA
+============================= */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #151a23 0%, #0f131a 100%);
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+  transition: width 0.3s ease;
+}
+
+.sidebar h2 {
+  color: #3a6ff8;
+  font-size: 1.4rem;
+  margin-bottom: 35px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar nav ul li {
+  margin: 15px 0;
+}
+
+.sidebar nav ul li a {
+  display: block;
+  color: #bbb;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.sidebar nav ul li a:hover {
+  background-color: rgba(58, 111, 248, 0.1);
+  color: #3a6ff8;
+  transform: translateX(4px);
+}
+
+.sidebar .logout-btn {
+  background: none;
+  border: 1px solid #3a6ff8;
+  color: #3a6ff8;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s;
+}
+
+.sidebar .logout-btn:hover {
+  background-color: #3a6ff8;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* =============================
+   CONTEÚDO PRINCIPAL
+============================= */
+.carteira-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+}
+
+/* =============================
+   CABEÇALHO
+============================= */
+.carteira-header {
+  background-color: #151a23;
+  padding: 18px 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.carteira-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.carteira-header .voltar-btn {
+  background: none;
+  border: none;
+  color: #3a6ff8;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.carteira-header .voltar-btn:hover {
+  color: #5b8fff;
+  text-decoration: underline;
+}
+
+/* =============================
+   ÁREA PRINCIPAL
+============================= */
+.carteira-main {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  overflow-y: auto;
+}
+
+/* =============================
+   CARD SALDO
+============================= */
+.saldo-geral {
+  background: linear-gradient(145deg, #171d27, #11151d);
+  border-radius: 14px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.saldo-geral h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #dce1ea;
+}
+
+.saldo-geral .valor {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #3a6ff8;
+}
+
+/* =============================
+   LISTA DE ATIVOS
+============================= */
+.ativos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.ativo-card {
+  background: linear-gradient(145deg, #171d27, #10141c);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.ativo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 12px rgba(58, 111, 248, 0.3);
+}
+
+.ativo-card h3 {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.ativo-card p {
+  color: #aab1bc;
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+/* =============================
+   GRÁFICO DA CARTEIRA
+============================= */
+.carteira-grafico {
+  background: linear-gradient(145deg, #171d27, #11151d);
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  height: 400px;
+}
+
+.carteira-grafico h2 {
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+  color: #fff;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* =============================
+   RESPONSIVIDADE
+============================= */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .sidebar nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+  }
+
+  .carteira-main {
+    padding: 20px;
+  }
+
+  .carteira-grafico {
+    height: 320px;
+  }
+}

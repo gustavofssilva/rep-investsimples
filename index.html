@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cripto Dashboard</title>
+
+  <!-- Fontes e ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles/Home.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- BOTÃO PARA MOBILE -->
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo" onclick="window.location.href='home.html'">
+      <img src="assets/logo.png" alt="Invest Simples" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li data-path="index.html" class="active">
+          <i class="fa fa-chart-bar"></i>
+          <span>Overview</span>
+        </li>
+        <li data-path="aprenda.html">
+          <i class="fa fa-book"></i>
+          <span>Aprenda conosco</span>
+        </li>
+        <li data-path="carteira.html">
+          <i class="fa fa-wallet"></i>
+          <span>Carteira</span>
+        </li>
+        <li data-path="simulador.html">
+          <i class="fa fa-calculator"></i>
+          <span>Simulador</span>
+        </li>
+        <li data-path="perfil.html">
+          <i class="fa fa-user"></i>
+          <span>Perfil de investidor</span>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div id="app" class="home-container">
+    <header class="home-header">
+      <div class="user-info" id="user-info"></div>
+    </header>
+
+    <main class="home-main-content">
+      <div class="home-content">
+        <!-- GRID DE CRIPTOMOEDAS -->
+        <div class="crypto-grid" id="crypto-grid"></div>
+
+        <!-- CONTAINER DO GRÁFICO -->
+        <div class="chart-container">
+          <h2>Performance Histórica (30 dias)</h2>
+          <div class="chart-selector" id="chart-selector"></div>
+          <div class="chart-wrapper">
+            <canvas id="cryptoChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript principal -->
+  <script src="js/home.js"></script>
+
+  <!-- Script de navegação da Sidebar -->
+  <script>
+    const sidebarItems = document.querySelectorAll(".sidebar-nav li");
+
+    sidebarItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        sidebarItems.forEach((li) => li.classList.remove("active"));
+        item.classList.add("active");
+
+        const path = item.getAttribute("data-path");
+        if (path) {
+          window.location.href = path;
+        }
+      });
+    });
+
+    // Marca automaticamente o item ativo com base na página atual
+    const current = window.location.pathname.split("/").pop();
+    sidebarItems.forEach((item) => {
+      const itemPath = item.getAttribute("data-path");
+      if (current === itemPath) {
+        item.classList.add("active");
+      }
+    });
+
+    // Função para abrir/fechar sidebar no mobile
+    function toggleSidebar() {
+      document.querySelector(".sidebar").classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>
