@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Investimentos - Cripto Dashboard</title>
+
+  <!-- Fontes e ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* ======= GERAL ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0e1218, #1b2028);
+      color: #ffffff;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ======= SIDEBAR ======= */
+    .sidebar {
+      width: 250px;
+      background: rgba(27, 32, 40, 0.95);
+      backdrop-filter: blur(8px);
+      height: 100vh;
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem 1rem;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .sidebar-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+      cursor: pointer;
+    }
+
+    .sidebar-logo img {
+      width: 100%;
+      max-width: 150px;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+    }
+
+    .sidebar-nav li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      color: #c0c0c0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-nav li i {
+      font-size: 1.2rem;
+    }
+
+    .sidebar-nav li:hover {
+      background: #2a2f3a;
+      color: #ffffff;
+    }
+
+    .sidebar-nav li.active {
+      background: #3a6ff8;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(58, 111, 248, 0.4);
+    }
+
+    /* ======= CONTEÚDO PRINCIPAL ======= */
+    .simulador-container {
+      margin-left: 250px;
+      padding: 2rem;
+      width: calc(100% - 250px);
+      transition: all 0.3s ease;
+    }
+
+    .simulador-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .back-btn:hover {
+      background: #3a6ff8;
+    }
+
+    /* ======= CONTEÚDO SIMULADOR ======= */
+    .simulador-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+    }
+
+    .simulador-main h1 {
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+      text-align: center;
+    }
+
+    .simulador-main > p {
+      color: #a5a5a5;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    /* ======= FORMULÁRIO ======= */
+    .form-container {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .input-group input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 12px;
+      color: #ffffff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #3a6ff8;
+      box-shadow: 0 0 0 2px rgba(58, 111, 248, 0.3);
+    }
+
+    .calcular-btn {
+      grid-column: 1 / -1;
+      background: #3a6ff8;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(58, 111, 248, 0.3);
+    }
+
+    .calcular-btn:hover {
+      background: #2a5fe8;
+      transform: translateY(-2px);
+    }
+
+    /* ======= RESULTADOS ======= */
+    .resultados-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .resultado-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .resultado-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .resultado-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .resultado-info p {
+      margin-bottom: 0.8rem;
+      color: #a5a5a5;
+    }
+
+    .resultado-info span {
+      color: #ffffff;
+      font-weight: 600;
+      float: right;
+    }
+
+    .positive {
+      color: #00ffa3 !important;
+    }
+
+    .negative {
+      color: #ff4d4d !important;
+    }
+
+    /* ======= GRÁFICO ======= */
+    .grafico-container {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .grafico-container h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #ffffff;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 400px;
+      width: 100%;
+    }
+
+    /* ======= RESPONSIVIDADE ======= */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        left: -260px;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .simulador-container {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .menu-toggle {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: #3a6ff8;
+        border: none;
+        color: #fff;
+        font-size: 1.4rem;
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+        z-index: 20;
+      }
+
+      .form-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BOTÃO PARA MOBILE -->
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo" onclick="window.location.href='index.html'">
+      <img src="assets/logo.png" alt="Invest Simples" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li data-path="index.html">
+          <i class="fa fa-chart-bar"></i>
+          <span>Overview</span>
+        </li>
+        <li data-path="aprenda.html">
+          <i class="fa fa-book"></i>
+          <span>Aprenda conosco</span>
+        </li>
+        <li data-path="carteira.html">
+          <i class="fa fa-wallet"></i>
+          <span>Carteira</span>
+        </li>
+        <li data-path="simulador.html" class="active">
+          <i class="fa fa-calculator"></i>
+          <span>Simulador</span>
+        </li>
+        <li data-path="perfil.html">
+          <i class="fa fa-user"></i>
+          <span>Perfil de investidor</span>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- CONTEÚDO DA PÁGINA SIMULADOR -->
+  <div class="simulador-container">
+    <header class="simulador-header">
+      <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+    </header>
+
+    <main class="simulador-main">
+      <h1>Simulador de Investimentos</h1>
+      <p>Compare diferentes tipos de investimentos e veja qual é melhor para você</p>
+
+      <!-- Formulário de Entrada -->
+      <div class="form-container">
+        <div class="input-group">
+          <label>Valor Inicial (R$)</label>
+          <input type="number" id="valorInicial" value="10000" />
+        </div>
+
+        <div class="input-group">
+          <label>Aporte Mensal (R$)</label>
+          <input type="number" id="aporteMensal" value="500" />
+        </div>
+
+        <div class="input-group">
+          <label>Tempo (anos)</label>
+          <input type="number" id="tempo" value="5" />
+        </div>
+
+        <div class="input-group">
+          <label>Taxa Anual (%)</label>
+          <input type="number" id="taxaAnual" value="10" step="0.1" />
+        </div>
+
+        <button class="calcular-btn" id="calcularBtn">
+          Calcular Investimentos
+        </button>
+      </div>
+
+      <!-- Resultados e Comparação -->
+      <div id="resultadosContainer" style="display: none;">
+        <div class="resultados-grid" id="resultadosGrid">
+          <!-- Resultados serão inseridos aqui via JavaScript -->
+        </div>
+
+        <!-- Gráfico Comparativo -->
+        <div class="grafico-container">
+          <h2>Projeção de Crescimento</h2>
+          <div class="chart-wrapper">
+            <canvas id="cryptoChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript da página Simulador -->
+  <script>
+    // Elementos DOM
+    const valorInicialInput = document.getElementById('valorInicial');
+    const aporteMensalInput = document.getElementById('aporteMensal');
+    const tempoInput = document.getElementById('tempo');
+    const taxaAnualInput = document.getElementById('taxaAnual');
+    const calcularBtn = document.getElementById('calcularBtn');
+    const resultadosContainer = document.getElementById('resultadosContainer');
+    const resultadosGrid = document.getElementById('resultadosGrid');
+    const backBtn = document.getElementById('backBtn');
+
+    let chart = null;
+
+    // Tipos de investimento
+    const tiposInvestimento = [
+      { nome: 'Tesouro Direto', cor: '#00FFA3' },
+      { nome: 'CDB', cor: '#3A6FF8' },
+      { nome: 'Ações', cor: '#F7931A' },
+      { nome: 'FIIs', cor: '#FF4D4D' }
+    ];
+
+    // Função para calcular investimentos
+    function calcularInvestimentos() {
+      const valorInicial = parseFloat(valorInicialInput.value);
+      const aporteMensal = parseFloat(aporteMensalInput.value);
+      const tempo = parseFloat(tempoInput.value);
+      const taxaAnual = parseFloat(taxaAnualInput.value);
+
+      const taxaMensal = taxaAnual / 12 / 100;
+      const meses = tempo * 12;
+
+      const resultados = tiposInvestimento.map(investimento => {
+        let montante = valorInicial;
+        const dadosGrafico = [];
+
+        for (let i = 1; i <= meses; i++) {
+          montante = montante * (1 + taxaMensal) + aporteMensal;
+          if (i % 12 === 0) {
+            dadosGrafico.push({
+              ano: i / 12,
+              valor: Math.round(montante),
+              nome: investimento.nome
+            });
+          }
+        }
+
+        return {
+          nome: investimento.nome,
+          cor: investimento.cor,
+          montanteFinal: Math.round(montante),
+          totalInvestido: valorInicial + (aporteMensal * meses),
+          rendimento: Math.round(montante - (valorInicial + (aporteMensal * meses))),
+          dadosGrafico
+        };
+      });
+
+      exibirResultados(resultados);
+      criarGrafico(resultados);
+    }
+
+    // Função para exibir resultados
+    function exibirResultados(resultados) {
+      resultadosGrid.innerHTML = '';
+      
+      resultados.forEach(investimento => {
+        const card = document.createElement('div');
+        card.className = 'resultado-card';
+        card.innerHTML = `
+          <h3 style="color: ${investimento.cor}">${investimento.nome}</h3>
+          <div class="resultado-info">
+            <p>Montante Final: <span>R$ ${investimento.montanteFinal.toLocaleString('pt-BR')}</span></p>
+            <p>Total Investido: <span>R$ ${investimento.totalInvestido.toLocaleString('pt-BR')}</span></p>
+            <p>Rendimento: <span class="${investimento.rendimento >= 0 ? 'positive' : 'negative'}">
+              R$ ${investimento.rendimento.toLocaleString('pt-BR')}
+            </span></p>
+          </div>
+        `;
+        resultadosGrid.appendChild(card);
+      });
+
+      resultadosContainer.style.display = 'block';
+    }
+
+    // Função para criar gráfico
+    function criarGrafico(resultados) {
+      const ctx = document.getElementById('cryptoChart').getContext('2d');
+      
+      // Destruir gráfico anterior se existir
+      if (chart) {
+        chart.destroy();
+      }
+
+      // Preparar dados para o gráfico
+      const datasets = resultados.map(investimento => {
+        return {
+          label: investimento.nome,
+          data: investimento.dadosGrafico.map(item => item.valor),
+          borderColor: investimento.cor,
+          backgroundColor: investimento.cor + '20',
+          borderWidth: 3,
+          fill: false,
+          tension: 0.4
+        };
+      });
+
+      const labels = resultados[0].dadosGrafico.map(item => `Ano ${item.ano}`);
+
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                color: '#ffffff',
+                font: {
+                  size: 14
+                }
+              }
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                label: function(context) {
+                  return `${context.dataset.label}: R$ ${context.raw.toLocaleString('pt-BR')}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: {
+                color: 'rgba(255, 255, 255, 0.1)'
+              },
+              ticks: {
+                color: '#ffffff'
+              }
+            },
+            y: {
+              grid: {
+                color: 'rgba(255, 255, 255, 0.1)'
+              },
+              ticks: {
+                color: '#ffffff',
+                callback: function(value) {
+                  return 'R$ ' + value.toLocaleString('pt-BR');
+                }
+              }
+            }
+          },
+          interaction: {
+            mode: 'nearest',
+            axis: 'x',
+            intersect: false
+          }
+        }
+      });
+    }
+
+    // Função para voltar
+    function voltar() {
+      window.history.back();
+    }
+
+    // Event Listeners
+    calcularBtn.addEventListener('click', calcularInvestimentos);
+    backBtn.addEventListener('click', voltar);
+
+    // ======= SIDEBAR NAVIGATION =======
+    const sidebarItems = document.querySelectorAll(".sidebar-nav li");
+
+    sidebarItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        sidebarItems.forEach((li) => li.classList.remove("active"));
+        item.classList.add("active");
+
+        const path = item.getAttribute("data-path");
+        if (path) {
+          window.location.href = path;
+        }
+      });
+    });
+
+    // Marca automaticamente o item ativo com base na página atual
+    const current = window.location.pathname.split("/").pop();
+    sidebarItems.forEach((item) => {
+      const itemPath = item.getAttribute("data-path");
+      if (current === itemPath) {
+        item.classList.add("active");
+      }
+    });
+
+    // Função para abrir/fechar sidebar no mobile
+    function toggleSidebar() {
+      document.querySelector(".sidebar").classList.toggle("active");
+    }
+
+    // Calcular automaticamente ao carregar a página
+    document.addEventListener('DOMContentLoaded', calcularInvestimentos);
+  </script>
+
+</body>
+</html>
